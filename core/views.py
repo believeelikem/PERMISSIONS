@@ -4,6 +4,7 @@ from .forms import PostForm
 from .models import Post
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.decorators import permission_required
 
 def home(request):
     form = PostForm()
@@ -14,6 +15,13 @@ def home(request):
             return redirect("posts")
     return render(request,"home.html",{"form":form})
 
+@permission_required("core.change_post",raise_exception=True)
+def edit_post(request,id):
+    post = Post.objects.get(id = id)   
+    context = {
+        "post":post
+    }
+    return render(request, "edit_post.html",context )
 
 def posts(request):
     print(request.user.groups.all())
