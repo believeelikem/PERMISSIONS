@@ -23,13 +23,16 @@ def edit_post(request,id):
     }
     return render(request, "edit_post.html",context )
 
+from .decorators import group_required
+
+@group_required("Editors")
 def posts(request):
     print(request.user.groups.all())
-    if request.user.groups.filter(name = "Editors"):
-        posts = Post.objects.all()
-        return render(request,"posts.html",{"posts":posts})
-    else:
-        return HttpResponse(f" You are not in group allowed to see this")
+    # if request.user.groups.filter(name = "Editors"):
+    posts = Post.objects.all()
+    return render(request,"posts.html",{"posts":posts})
+    # else:
+    #     return HttpResponse(f" You are not in group allowed to see this")
 
 
 def login_view(request):
